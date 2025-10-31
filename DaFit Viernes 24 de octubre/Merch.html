@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProteinFit - Tu Tienda de Proteínas para Fitness como Temu</title>
+    <style>
+        /* CSS para un diseño bonito y responsive, inspirado en e-commerce como Temu */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        nav {
+            background: #fff;
+            padding: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        section h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #ccc;
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.75rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #5a67d8;
+        }
+
+        #cart {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 300px;
+            display: none;
+        }
+
+        #cart h3 {
+            margin-bottom: 1rem;
+        }
+
+        #cart-items {
+            list-style: none;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        #cart-items li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        #total {
+            font-weight: bold;
+            margin-top: 1rem;
+            text-align: right;
+        }
+
+        #cart-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>💪 ProteinFit - Proteínas para tu Rutina de Ejercicio</h1>
+        <p>¡Descubre ofertas increíbles como en Temu, pero enfocadas en tu fitness!</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#ganar-masa">Ganar Masa</a></li>
+            <li><a href="#mantener-musculo">Mantener Músculo</a></li>
+            <li><a href="#recuperacion">Recuperación</a></li>
+            <li><a href="#vegetales">Proteínas Vegetales</a></li>
+            <li><a href="#otras">Otras Opciones</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="ganar-masa">
+            <h2>🥗 Para Ganar Masa Muscular</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>Optimum Nutrition Serious Mass</h3>
+                        <p>Alto en calorías, ideal si querés subir de peso.</p>
+                        <div class="price">$45.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Optimum Nutrition Serious Mass', 45.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>MuscleTech Mass Tech Extreme 2000</h3>
+                        <p>Mezcla potente de proteínas y carbohidratos.</p>
+                        <div class="price">$52.99</div>
+                        <button class="add-to-cart" onclick="addToCart('MuscleTech Mass Tech Extreme 2000', 52.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>BSN True Mass 1200</h3>
+                        <p>Para quienes entrenan fuerte y necesitan más energía.</p>
+                        <div class="price">$48.99</div>
+                        <button class="add-to-cart" onclick="addToCart('BSN True Mass 1200', 48.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>Rule 1 Gain</h3>
+                        <p>Buena digestión y sabor, con mezcla de proteínas y avena.</p>
+                        <div class="price">$39.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Rule 1 Gain', 39.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>Mutant Mass</h3>
+                        <p>Fórmula concentrada para crecimiento muscular rápido.</p>
+                        <div class="price">$44.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Mutant Mass', 44.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mantener-musculo">
+            <h2>💪 Para mantener y desarrollar músculo magro</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>Optimum Nutrition Gold Standard Whey</h3>
+                        <p>Clásica, confiable y rápida absorción.</p>
+                        <div class="price">$32.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Optimum Nutrition Gold Standard Whey', 32.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>Dymatize ISO 100</h3>
+                        <p>Proteína hidrolizada de alta pureza, sin lactosa.</p>
+                        <div class="price">$38.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Dymatize ISO 100', 38.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>MuscleTech NitroTech Whey Gold</h3>
+                        <p>Excelente para fuerza y recuperación.</p>
+                        <div class="price">$35.99</div>
+                        <button class="add-to-cart" onclick="addToCart('MuscleTech NitroTech Whey Gold', 35.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>Rule 1 R1 Whey Blend</h3>
+                        <p>Mezcla equilibrada de proteínas de rápida digestión.</p>
+                        <div class="price">$29.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Rule 1 R1 Whey Blend', 29.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>Ghost Whey Protein</h3>
+                        <p>Buen sabor, ligera, ideal para uso diario.</p>
+                        <div class="price">$34.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Ghost Whey Protein', 34.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recuperacion">
+            <h2>💤 Para recuperación o uso nocturno</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>Optimum Nutrition Casein Protein</h3>
+                        <p>Se absorbe lento, perfecta antes de dormir.</p>
+                        <div class="price">$31.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Optimum Nutrition Casein Protein', 31.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>Dymatize Elite Casein</h3>
+                        <p>Ayuda a mantener el músculo mientras descansás.</p>
+                        <div class="price">$33.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Dymatize Elite Casein', 33.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vegetales">
+            <h2>🌱 Para quienes prefieren proteínas vegetales (sin lactosa)</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🌿</div>
+                    <div class="product-info">
+                        <h3>MyProtein Vegan Protein Blend</h3>
+                        <p>Hecha de arveja y arroz.</p>
+                        <div class="price">$28.99</div>
+                        <button class="add-to-cart" onclick="addToCart('MyProtein Vegan Protein Blend', 28.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🌿</div>
+                    <div class="product-info">
+                        <h3>Orgain Plant-Based Protein</h3>
+                        <p>Natural, sin azúcar añadida.</p>
+                        <div class="price">$26.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Orgain Plant-Based Protein', 26.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🌿</div>
+                    <div class="product-info">
+                        <h3>Vega Sport Premium Protein</h3>
+                        <p>Diseñada para atletas, rica en aminoácidos.</p>
+                        <div class="price">$37.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Vega Sport Premium Protein', 37.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🌿</div>
+                    <div class="product-info">
+                        <h3>Garden of Life Raw Organic Protein</h3>
+                        <p>Con probióticos, 100% orgánica.</p>
+                        <div class="price">$40.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Garden of Life Raw Organic Protein', 40.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="otras">
+            <h2>🥚 Otras opciones efectivas</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🥚</div>
+                    <div class="product-info">
+                        <h3>NOW Sports Egg White Protein</h3>
+                        <p>Proteína de clara de huevo, muy pura.</p>
+                        <div class="price">$27.99</div>
+                        <button class="add-to-cart" onclick="addToCart('NOW Sports Egg White Protein', 27.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥩</div>
+                    <div class="product-info">
+                        <h3>Beef Protein Isolate (Carnivor – MuscleMeds)</h3>
+                        <p>De carne, sin grasa ni lactosa.</p>
+                        <div class="price">$36.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Beef Protein Isolate (Carnivor – MuscleMeds)', 36.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>IsoPure Zero Carb</h3>
+                        <p>Perfecta si hacés ejercicio y querés definir.</p>
+                        <div class="price">$42.99</div>
+                        <button class="add-to-cart" onclick="addToCart('IsoPure Zero Carb', 42.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-info">
+                        <h3>Redcon1 Ration Whey Blend</h3>
+                        <p>Buena recuperación y energía sostenida.</p>
+                        <div class="price">$30.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Redcon1 Ration Whey Blend', 30.99)">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <button id="cart-toggle" onclick="toggleCart()">🛒</button>
+
+    <div id="cart">
+        <h3>Carrito de Compras</h3>
+        <ul id="cart-items"></ul>
+        <div id="total">Total: $0.00</div>
+        <button onclick="checkout()" style="width:100%; margin-top:1rem; background:#28a745; color:white; border:none; padding:0.5rem; border-radius:5px;">Finalizar Compra</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 ProteinFit. ¡Entrena duro, come bien! 💪</p>
+    </footer>
+
+    <script>
+        // JavaScript para funcionalidad de carrito de ventas
+        let cart = [];
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCart();
+            alert(`${name} agregado al carrito!`);
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const totalEl = document.getElementById('total');
+            cartItems.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.textContent = `${item.name} - $${item.price.toFixed(2)}`;
+                const removeBtn = document.createElement('button');
+                removeBtn.textContent = 'Quitar';
+                removeBtn.onclick = () => {
+                    cart.splice(index, 1);
+                    updateCart();
+                };
+                li.appendChild(removeBtn);
+                cartItems.appendChild(li);
+                total += item.price;
+            });
+            totalEl.textContent = `Total: $${total.toFixed(2)}`;
+        }
+
+        function toggleCart() {
+            const cartEl = document.getElementById('cart');
+            cartEl.style.display = cartEl.style.display === 'block' ? 'none' : 'block';
+            if (cartEl.style.display === 'block') {
+                updateCart();
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío!');
+                return;
+            }
+            alert(`¡Gracias por tu compra! Total: $${cart.reduce((sum, item) => sum + item.price, 0).toFixed(2)}. Envío simulado completado.`);
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        // Smooth scroll para navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
